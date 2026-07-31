@@ -23,8 +23,11 @@ export const AddAccountScreen: React.FC = () => {
   const [issuer, setIssuer] = useState('');
   const [label, setLabel] = useState('');
   const [secret, setSecret] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSave = () => {
+  const handleSave = async () => {
+    if (isSubmitting) return;
+
     const trimmedIssuer = issuer.trim();
     const trimmedLabel = label.trim();
     const trimmedSecret = secret.trim();
@@ -43,13 +46,20 @@ export const AddAccountScreen: React.FC = () => {
       return;
     }
 
-    addAccount({
-      issuer: trimmedIssuer,
-      label: trimmedLabel,
-      secret: trimmedSecret,
-    });
+    try {
+      setIsSubmitting(true);
+      await addAccount({
+        issuer: trimmedIssuer,
+        label: trimmedLabel,
+        secret: trimmedSecret,
+      });
 
-    navigation.goBack();
+      navigation.goBack();
+    } catch (error) {
+      Alert.alert('Error', 'Failed to save account securely. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -101,8 +111,14 @@ export const AddAccountScreen: React.FC = () => {
             />
           </View>
 
-          <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
-            <Text style={styles.saveButtonText}>Save Account</Text>
+          <TouchableOpacity
+            style={[styles.saveButton, isSubmitting && styles.saveButtonDisabled]}
+            onPress={handleSave}
+            disabled={isSubmitting}
+          >
+            <Text style={styles.saveButtonText}>
+              {isSubmitting ? 'Saving...' : 'Save Account'}
+            </Text>
           </TouchableOpacity>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -152,6 +168,9 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     alignItems: 'center',
     marginTop: 12,
+  },
+  saveButtonDisabled: {
+    opacity: 0.6,
   },
   saveButtonText: {
     color: '#FFFFFF',

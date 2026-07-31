@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View, TouchableOpacity, FlatList } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, FlatList, ActivityIndicator } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { AccountsListScreenNavigationProp } from '../types/navigation';
 import { useAccounts } from '../store/AccountContext';
@@ -7,7 +7,15 @@ import { TOTPCard } from '../components/TOTPCard';
 
 export const AccountsListScreen: React.FC = () => {
   const navigation = useNavigation<AccountsListScreenNavigationProp>();
-  const { accounts } = useAccounts();
+  const { accounts, isLoading } = useAccounts();
+
+  if (isLoading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#007AFF" />
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
@@ -44,6 +52,12 @@ export const AccountsListScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#F5F5F7',
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
     backgroundColor: '#F5F5F7',
   },
   emptyContainer: {
