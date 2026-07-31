@@ -1,21 +1,111 @@
-import React from 'react';
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import React, { useState } from 'react';
+import {
+  StyleSheet,
+  Text,
+  View,
+  TextInput,
+  TouchableOpacity,
+  Alert,
+  ScrollView,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useNavigation } from '@react-navigation/native';
+import { AddAccountScreenNavigationProp } from '../types/navigation';
+import { useAccounts } from '../store/AccountContext';
+import { generateTOTP } from '../utils/totp';
 
 export const AddAccountScreen: React.FC = () => {
+  const navigation = useNavigation<AddAccountScreenNavigationProp>();
+  const { addAccount } = useAccounts();
+
+  const [issuer, setIssuer] = useState('');
+  const [label, setLabel] = useState('');
+  const [secret, setSecret] = useState('');
+
+  const handleSave = () => {
+    const trimmedIssuer = issuer.trim();
+    const trimmedLabel = label.trim();
+    const trimmedSecret = secret.trim();
+
+    if (!trimmedIssuer || !trimmedLabel || !trimmedSecret) {
+      Alert.alert('Missing Fields', 'Please fill in all fields (Issuer, Label, and Secret).');
+      return;
+    }
+
+    const totpResult = generateTOTP(trimmedSecret);
+    if (!totpResult) {
+      Alert.alert(
+        'Invalid Secret',
+        'The secret key provided is invalid. Please ensure it is a valid Base32 string.'
+      );
+      return;
+    }
+
+    addAccount({
+      issuer: trimmedIssuer,
+      label: trimmedLabel,
+      secret: trimmedSecret,
+    });
+
+    navigation.goBack();
+  };
+
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.content}>
-        <Text style={styles.title}>Add New Account</Text>
-        <View style={styles.buttonContainer}>
-          <TouchableOpacity style={styles.button} onPress={() => {}}>
-            <Text style={styles.buttonText}>Scan QR Code</Text>
+    <SafeAreaView style={styles.container} edges={['bottom', 'left', 'right']}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={styles.keyboardView}
+      >
+        <ScrollView contentContainerStyle={styles.scrollContent}>
+          <Text style={styles.headerTitle}>Add New Account</Text>
+
+          <View style={styles.formGroup}>
+            <Text style={styles.label}>Issuer / Service Name</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="e.g. GitHub, Google"
+              placeholderTextColor="#8E8E93"
+              value={issuer}
+              onChangeText={setIssuer}
+              autoCapitalize="words"
+              autoCorrect={false}
+            />
+          </View>
+
+          <View style={styles.formGroup}>
+            <Text style={styles.label}>Account Label / Email</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="e.g. user@example.com"
+              placeholderTextColor="#8E8E93"
+              value={label}
+              onChangeText={setLabel}
+              autoCapitalize="none"
+              autoCorrect={false}
+              keyboardType="email-address"
+            />
+          </View>
+
+          <View style={styles.formGroup}>
+            <Text style={styles.label}>Secret Key (Base32)</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="e.g. JBSWY3DPEHPK3PXP"
+              placeholderTextColor="#8E8E93"
+              value={secret}
+              onChangeText={setSecret}
+              autoCapitalize="none"
+              autoCorrect={false}
+            />
+          </View>
+
+          <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
+            <Text style={styles.saveButtonText}>Save Account</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={[styles.button, styles.secondaryButton]} onPress={() => {}}>
-            <Text style={[styles.buttonText, styles.secondaryButtonText]}>Enter Secret Manually</Text>
-          </TouchableOpacity>
-        </View>
-      </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 };
@@ -25,40 +115,47 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F5F5F7',
   },
-  content: {
+  keyboardView: {
     flex: 1,
-    padding: 24,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
-  title: {
-    fontSize: 24,
+  scrollContent: {
+    padding: 24,
+  },
+  headerTitle: {
+    fontSize: 22,
     fontWeight: '700',
     color: '#1C1C1E',
-    marginBottom: 32,
-    textAlign: 'center',
+    marginBottom: 24,
   },
-  buttonContainer: {
-    width: '100%',
-    maxWidth: 320,
-    gap: 16,
+  formGroup: {
+    marginBottom: 20,
   },
-  button: {
-    backgroundColor: '#007AFF',
-    paddingVertical: 14,
-    paddingHorizontal: 24,
+  label: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#3A3A3C',
+    marginBottom: 8,
+  },
+  input: {
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
-    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    fontSize: 16,
+    color: '#1C1C1E',
+    borderWidth: 1,
+    borderColor: '#E5E5EA',
   },
-  buttonText: {
+  saveButton: {
+    backgroundColor: '#007AFF',
+    borderRadius: 12,
+    paddingVertical: 16,
+    alignItems: 'center',
+    marginTop: 12,
+  },
+  saveButtonText: {
     color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '600',
-  },
-  secondaryButton: {
-    backgroundColor: '#E5E5EA',
-  },
-  secondaryButtonText: {
-    color: '#007AFF',
   },
 });
