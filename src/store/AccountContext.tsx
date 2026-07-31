@@ -20,7 +20,7 @@ export const AccountProvider: React.FC<{ children: ReactNode }> = ({ children })
   const addAccount = (accountData: Omit<Account, 'id'>) => {
     const newAccount: Account = {
       ...accountData,
-      id: `${Date.now()}-${Math.random().toString(36).substr(2, 4)}`,
+      id: `${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
     };
     setAccounts((prev) => [...prev, newAccount]);
   };
