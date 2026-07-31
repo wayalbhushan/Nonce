@@ -52,13 +52,13 @@ export const AccountsListScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F7',
+    backgroundColor: '#F3F4F6',
   },
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#F5F5F7',
+    backgroundColor: '#F3F4F6',
   },
   emptyContainer: {
     flex: 1,
@@ -88,8 +88,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   listContent: {
+    paddingHorizontal: 16,
     paddingVertical: 12,
-    paddingBottom: 88,
+    paddingBottom: 96,
   },
   floatingButton: {
     position: 'absolute',

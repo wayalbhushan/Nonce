@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, Alert } from 'react-native';
 import { Account, useAccounts } from '../store/AccountContext';
 import { generateTOTP, TOTPData } from '../utils/totp';
+import { CountdownBar } from './CountdownBar';
 
 interface TOTPCardProps {
   account: Account;
@@ -55,12 +56,12 @@ export const TOTPCard: React.FC<TOTPCardProps> = ({ account }) => {
           <Text style={styles.deleteButtonText}>Remove</Text>
         </TouchableOpacity>
       </View>
+
       <View style={styles.body}>
         <Text style={styles.code}>{formattedCode}</Text>
-        <View style={styles.timerBadge}>
-          <Text style={styles.timerText}>{remainingSeconds}s</Text>
-        </View>
       </View>
+
+      <CountdownBar remainingSeconds={remainingSeconds} />
     </View>
   );
 };
@@ -71,12 +72,11 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     padding: 20,
     marginVertical: 8,
-    marginHorizontal: 16,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 2,
+    shadowRadius: 10,
+    elevation: 3,
     borderWidth: 1,
     borderColor: '#E5E5EA',
   },
@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
     paddingRight: 12,
   },
   issuer: {
-    fontSize: 18,
+    fontSize: 19,
     fontWeight: '700',
     color: '#1C1C1E',
   },
@@ -115,24 +115,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    marginTop: 4,
   },
   code: {
-    fontSize: 32,
+    fontSize: 34,
     fontWeight: '700',
     color: '#007AFF',
     letterSpacing: 2,
-    fontVariant: ['tabular-nums'],
-  },
-  timerBadge: {
-    backgroundColor: '#F2F2F7',
-    paddingVertical: 6,
-    paddingHorizontal: 12,
-    borderRadius: 12,
-  },
-  timerText: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#3A3A3C',
     fontVariant: ['tabular-nums'],
   },
 });
