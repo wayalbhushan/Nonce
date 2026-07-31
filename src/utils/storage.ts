@@ -64,3 +64,26 @@ export async function loadAccountsFromStorage(): Promise<Account[]> {
     return [];
   }
 }
+
+export async function deleteAccountFromStorage(id: string): Promise<void> {
+  try {
+    // 1. Delete secret key from Hardware Encrypted SecureStore
+    await SecureStore.deleteItemAsync(`secret_${id}`);
+
+    // 2. Fetch metadata from AsyncStorage
+    const metadataJson = await AsyncStorage.getItem(ACCOUNTS_METADATA_KEY);
+    if (metadataJson) {
+      const metadataList: AccountMetadata[] = JSON.parse(metadataJson);
+      const updatedMetadataList = metadataList.filter((item) => item.id !== id);
+
+      // 3. Save updated metadata array back to AsyncStorage
+      await AsyncStorage.setItem(
+        ACCOUNTS_METADATA_KEY,
+        JSON.stringify(updatedMetadataList)
+      );
+    }
+  } catch (error) {
+    console.error('Error deleting account from storage:', error);
+    throw error;
+  }
+}

@@ -1,5 +1,9 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { saveAccountToStorage, loadAccountsFromStorage } from '../utils/storage';
+import {
+  saveAccountToStorage,
+  loadAccountsFromStorage,
+  deleteAccountFromStorage,
+} from '../utils/storage';
 
 export interface Account {
   id: string;
@@ -14,6 +18,7 @@ interface AccountContextType {
   isUnlocked: boolean;
   unlockAndLoadAccounts: () => Promise<void>;
   addAccount: (account: Omit<Account, 'id'>) => Promise<void>;
+  removeAccount: (id: string) => Promise<void>;
 }
 
 const AccountContext = createContext<AccountContextType | undefined>(undefined);
@@ -46,6 +51,16 @@ export const AccountProvider: React.FC<{ children: ReactNode }> = ({ children })
     setAccounts((prev) => [...prev, newAccount]);
   };
 
+  const removeAccount = async (id: string) => {
+    try {
+      await deleteAccountFromStorage(id);
+      setAccounts((prev) => prev.filter((account) => account.id !== id));
+    } catch (error) {
+      console.error('Failed to remove account:', error);
+      throw error;
+    }
+  };
+
   return (
     <AccountContext.Provider
       value={{
@@ -54,6 +69,7 @@ export const AccountProvider: React.FC<{ children: ReactNode }> = ({ children })
         isUnlocked,
         unlockAndLoadAccounts,
         addAccount,
+        removeAccount,
       }}
     >
       {children}

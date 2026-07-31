@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { Account } from '../store/AccountContext';
+import { StyleSheet, Text, View, TouchableOpacity, Alert } from 'react-native';
+import { Account, useAccounts } from '../store/AccountContext';
 import { generateTOTP, TOTPData } from '../utils/totp';
 
 interface TOTPCardProps {
@@ -8,6 +8,7 @@ interface TOTPCardProps {
 }
 
 export const TOTPCard: React.FC<TOTPCardProps> = ({ account }) => {
+  const { removeAccount } = useAccounts();
   const [totpData, setTotpData] = useState<TOTPData | null>(() =>
     generateTOTP(account.secret)
   );
@@ -22,6 +23,21 @@ export const TOTPCard: React.FC<TOTPCardProps> = ({ account }) => {
     return () => clearInterval(interval);
   }, [account.secret]);
 
+  const handleDelete = () => {
+    Alert.alert(
+      'Remove Account',
+      'Are you sure you want to remove this account? You will not be able to generate 2FA codes for it anymore.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Remove',
+          style: 'destructive',
+          onPress: () => removeAccount(account.id),
+        },
+      ]
+    );
+  };
+
   const formattedCode = totpData
     ? `${totpData.code.slice(0, 3)} ${totpData.code.slice(3)}`
     : '--- ---';
@@ -31,8 +47,13 @@ export const TOTPCard: React.FC<TOTPCardProps> = ({ account }) => {
   return (
     <View style={styles.card}>
       <View style={styles.header}>
-        <Text style={styles.issuer}>{account.issuer}</Text>
-        <Text style={styles.label}>{account.label}</Text>
+        <View style={styles.headerTitleGroup}>
+          <Text style={styles.issuer}>{account.issuer}</Text>
+          <Text style={styles.label}>{account.label}</Text>
+        </View>
+        <TouchableOpacity style={styles.deleteButton} onPress={handleDelete}>
+          <Text style={styles.deleteButtonText}>Remove</Text>
+        </TouchableOpacity>
       </View>
       <View style={styles.body}>
         <Text style={styles.code}>{formattedCode}</Text>
@@ -60,7 +81,14 @@ const styles = StyleSheet.create({
     borderColor: '#E5E5EA',
   },
   header: {
-    marginBottom: 12,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    marginBottom: 16,
+  },
+  headerTitleGroup: {
+    flex: 1,
+    paddingRight: 12,
   },
   issuer: {
     fontSize: 18,
@@ -71,6 +99,17 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#8E8E93',
     marginTop: 2,
+  },
+  deleteButton: {
+    paddingVertical: 4,
+    paddingHorizontal: 10,
+    borderRadius: 8,
+    backgroundColor: '#FF3B3015',
+  },
+  deleteButtonText: {
+    color: '#FF3B30',
+    fontSize: 13,
+    fontWeight: '600',
   },
   body: {
     flexDirection: 'row',
