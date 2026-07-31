@@ -1,10 +1,16 @@
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 export type RootStackParamList = {
+  AppLock: undefined;
   AccountsList: undefined;
   AddAccount: undefined;
   ScanQR: undefined;
 };
+
+export type AppLockScreenNavigationProp = NativeStackNavigationProp<
+  RootStackParamList,
+  'AppLock'
+>;
 
 export type AccountsListScreenNavigationProp = NativeStackNavigationProp<
   RootStackParamList,

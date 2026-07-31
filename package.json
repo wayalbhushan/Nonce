@@ -8,6 +8,7 @@
     "@react-navigation/native-stack": "^7.2.1",
     "expo": "~54.0.36",
     "expo-camera": "~17.0.10",
+    "expo-local-authentication": "~17.0.8",
     "expo-secure-store": "~15.0.8",
     "expo-status-bar": "~3.0.9",
     "otpauth": "^9.5.1",

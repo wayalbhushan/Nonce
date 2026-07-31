@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { saveAccountToStorage, loadAccountsFromStorage } from '../utils/storage';
 
 export interface Account {
@@ -11,6 +11,8 @@ export interface Account {
 interface AccountContextType {
   accounts: Account[];
   isLoading: boolean;
+  isUnlocked: boolean;
+  unlockAndLoadAccounts: () => Promise<void>;
   addAccount: (account: Omit<Account, 'id'>) => Promise<void>;
 }
 
@@ -18,30 +20,21 @@ const AccountContext = createContext<AccountContextType | undefined>(undefined);
 
 export const AccountProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [accounts, setAccounts] = useState<Account[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [isUnlocked, setIsUnlocked] = useState<boolean>(false);
 
-  useEffect(() => {
-    let isMounted = true;
-    async function loadData() {
-      try {
-        const storedAccounts = await loadAccountsFromStorage();
-        if (isMounted) {
-          setAccounts(storedAccounts);
-        }
-      } catch (error) {
-        console.error('Failed to load accounts on startup:', error);
-      } finally {
-        if (isMounted) {
-          setIsLoading(false);
-        }
-      }
+  const unlockAndLoadAccounts = async () => {
+    try {
+      setIsLoading(true);
+      const storedAccounts = await loadAccountsFromStorage();
+      setAccounts(storedAccounts);
+      setIsUnlocked(true);
+    } catch (error) {
+      console.error('Failed to unlock and load accounts:', error);
+    } finally {
+      setIsLoading(false);
     }
-    loadData();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+  };
 
   const addAccount = async (accountData: Omit<Account, 'id'>) => {
     const newAccount: Account = {
@@ -54,7 +47,15 @@ export const AccountProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   return (
-    <AccountContext.Provider value={{ accounts, isLoading, addAccount }}>
+    <AccountContext.Provider
+      value={{
+        accounts,
+        isLoading,
+        isUnlocked,
+        unlockAndLoadAccounts,
+        addAccount,
+      }}
+    >
       {children}
     </AccountContext.Provider>
   );
