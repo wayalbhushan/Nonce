@@ -12,7 +12,7 @@ export const AccountsListScreen: React.FC = () => {
   if (isLoading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#007AFF" />
+        <ActivityIndicator size="large" color="#0ea5e9" />
       </View>
     );
   }
@@ -21,7 +21,8 @@ export const AccountsListScreen: React.FC = () => {
     <View style={styles.container}>
       {accounts.length === 0 ? (
         <View style={styles.emptyContainer}>
-          <Text style={styles.emptyText}>No Accounts Yet. Secure Keystore Ready.</Text>
+          <Text style={styles.emptyTitle}>NO ACCOUNTS</Text>
+          <Text style={styles.emptyText}>Hardware Keystore Ready. Add your first 2FA secret.</Text>
           <TouchableOpacity
             style={styles.addButton}
             onPress={() => navigation.navigate('AddAccount')}
@@ -52,13 +53,13 @@ export const AccountsListScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#0a0a0a',
   },
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#F3F4F6',
+    backgroundColor: '#0a0a0a',
   },
   emptyContainer: {
     flex: 1,
@@ -66,49 +67,56 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 24,
   },
-  emptyText: {
+  emptyTitle: {
+    fontFamily: 'SpaceMono_400Regular',
     fontSize: 16,
-    fontWeight: '500',
-    color: '#1C1C1E',
+    letterSpacing: 2,
+    color: '#737373',
+    marginBottom: 8,
+  },
+  emptyText: {
+    fontFamily: 'Inter_400Regular',
+    fontSize: 14,
+    color: '#a3a3a3',
     textAlign: 'center',
     marginBottom: 24,
   },
   addButton: {
-    backgroundColor: '#007AFF',
+    backgroundColor: '#0ea5e9',
     paddingVertical: 14,
     paddingHorizontal: 28,
-    borderRadius: 12,
+    borderRadius: 10,
   },
   addButtonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '600',
+    fontFamily: 'Inter_600SemiBold',
+    color: '#ffffff',
+    fontSize: 15,
   },
   listContainer: {
     flex: 1,
   },
   listContent: {
     paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingTop: 12,
     paddingBottom: 96,
   },
   floatingButton: {
     position: 'absolute',
-    bottom: 24,
+    bottom: 28,
     right: 24,
-    backgroundColor: '#007AFF',
+    backgroundColor: '#0ea5e9',
     paddingVertical: 14,
     paddingHorizontal: 24,
-    borderRadius: 28,
+    borderRadius: 24,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
     elevation: 5,
   },
   floatingButtonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '600',
+    fontFamily: 'Inter_600SemiBold',
+    color: '#ffffff',
+    fontSize: 15,
   },
 });

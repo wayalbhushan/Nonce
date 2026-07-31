@@ -89,7 +89,7 @@ export const AddAccountScreen: React.FC = () => {
             <TextInput
               style={styles.input}
               placeholder="e.g. GitHub, Google"
-              placeholderTextColor="#8E8E93"
+              placeholderTextColor="#525252"
               value={issuer}
               onChangeText={setIssuer}
               autoCapitalize="words"
@@ -102,7 +102,7 @@ export const AddAccountScreen: React.FC = () => {
             <TextInput
               style={styles.input}
               placeholder="e.g. user@example.com"
-              placeholderTextColor="#8E8E93"
+              placeholderTextColor="#525252"
               value={label}
               onChangeText={setLabel}
               autoCapitalize="none"
@@ -116,7 +116,7 @@ export const AddAccountScreen: React.FC = () => {
             <TextInput
               style={styles.input}
               placeholder="e.g. JBSWY3DPEHPK3PXP"
-              placeholderTextColor="#8E8E93"
+              placeholderTextColor="#525252"
               value={secret}
               onChangeText={setSecret}
               autoCapitalize="none"
@@ -142,7 +142,7 @@ export const AddAccountScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F7',
+    backgroundColor: '#0a0a0a',
   },
   keyboardView: {
     flex: 1,
@@ -151,22 +151,22 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   headerTitle: {
+    fontFamily: 'Inter_600SemiBold',
     fontSize: 22,
-    fontWeight: '700',
-    color: '#1C1C1E',
+    color: '#ffffff',
     marginBottom: 20,
   },
   scanButton: {
-    backgroundColor: '#34C759',
-    borderRadius: 12,
+    backgroundColor: '#10b981',
+    borderRadius: 10,
     paddingVertical: 14,
     alignItems: 'center',
     marginBottom: 24,
   },
   scanButtonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '600',
+    fontFamily: 'Inter_600SemiBold',
+    color: '#ffffff',
+    fontSize: 15,
   },
   dividerContainer: {
     flexDirection: 'row',
@@ -176,37 +176,38 @@ const styles = StyleSheet.create({
   dividerLine: {
     flex: 1,
     height: 1,
-    backgroundColor: '#E5E5EA',
+    backgroundColor: '#262626',
   },
   dividerText: {
     marginHorizontal: 12,
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#8E8E93',
-    letterSpacing: 0.5,
+    fontFamily: 'SpaceMono_400Regular',
+    fontSize: 11,
+    color: '#737373',
+    letterSpacing: 1,
   },
   formGroup: {
     marginBottom: 20,
   },
   label: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#3A3A3C',
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 13,
+    color: '#d4d4d4',
     marginBottom: 8,
   },
   input: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
+    backgroundColor: '#171717',
+    borderRadius: 10,
     paddingHorizontal: 16,
     paddingVertical: 14,
-    fontSize: 16,
-    color: '#1C1C1E',
+    fontSize: 15,
+    fontFamily: 'Inter_400Regular',
+    color: '#ffffff',
     borderWidth: 1,
-    borderColor: '#E5E5EA',
+    borderColor: '#262626',
   },
   saveButton: {
-    backgroundColor: '#007AFF',
-    borderRadius: 12,
+    backgroundColor: '#0ea5e9',
+    borderRadius: 10,
     paddingVertical: 16,
     alignItems: 'center',
     marginTop: 12,
@@ -215,8 +216,8 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   saveButtonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '600',
+    fontFamily: 'Inter_600SemiBold',
+    color: '#ffffff',
+    fontSize: 15,
   },
 });
