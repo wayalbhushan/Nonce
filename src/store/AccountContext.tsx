@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { AppState, AppStateStatus } from 'react-native';
 import {
   saveAccountToStorage,
   loadAccountsFromStorage,
@@ -17,6 +18,7 @@ interface AccountContextType {
   isLoading: boolean;
   isUnlocked: boolean;
   unlockAndLoadAccounts: () => Promise<void>;
+  lockApp: () => void;
   addAccount: (account: Omit<Account, 'id'>) => Promise<void>;
   removeAccount: (id: string) => Promise<void>;
 }
@@ -27,6 +29,21 @@ export const AccountProvider: React.FC<{ children: ReactNode }> = ({ children })
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isUnlocked, setIsUnlocked] = useState<boolean>(false);
+
+  const lockApp = () => {
+    setAccounts([]);
+    setIsUnlocked(false);
+  };
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (nextAppState: AppStateStatus) => {
+      if (nextAppState.match(/inactive|background/)) {
+        lockApp();
+      }
+    });
+
+    return () => subscription.remove();
+  }, []);
 
   const unlockAndLoadAccounts = async () => {
     try {
@@ -68,6 +85,7 @@ export const AccountProvider: React.FC<{ children: ReactNode }> = ({ children })
         isLoading,
         isUnlocked,
         unlockAndLoadAccounts,
+        lockApp,
         addAccount,
         removeAccount,
       }}
