@@ -71,6 +71,19 @@ export const AddAccountScreen: React.FC = () => {
         <ScrollView contentContainerStyle={styles.scrollContent}>
           <Text style={styles.headerTitle}>Add New Account</Text>
 
+          <TouchableOpacity
+            style={styles.scanButton}
+            onPress={() => navigation.navigate('ScanQR')}
+          >
+            <Text style={styles.scanButtonText}>Scan QR Code</Text>
+          </TouchableOpacity>
+
+          <View style={styles.dividerContainer}>
+            <View style={styles.dividerLine} />
+            <Text style={styles.dividerText}>OR ENTER MANUALLY</Text>
+            <View style={styles.dividerLine} />
+          </View>
+
           <View style={styles.formGroup}>
             <Text style={styles.label}>Issuer / Service Name</Text>
             <TextInput
@@ -141,7 +154,36 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontWeight: '700',
     color: '#1C1C1E',
+    marginBottom: 20,
+  },
+  scanButton: {
+    backgroundColor: '#34C759',
+    borderRadius: 12,
+    paddingVertical: 14,
+    alignItems: 'center',
     marginBottom: 24,
+  },
+  scanButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  dividerContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 24,
+  },
+  dividerLine: {
+    flex: 1,
+    height: 1,
+    backgroundColor: '#E5E5EA',
+  },
+  dividerText: {
+    marginHorizontal: 12,
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#8E8E93',
+    letterSpacing: 0.5,
   },
   formGroup: {
     marginBottom: 20,
