@@ -1,8 +1,10 @@
 import React from 'react';
 import { View, StyleSheet, StatusBar } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
-import { useFonts, Inter_400Regular, Inter_600SemiBold } from '@expo-google-fonts/inter';
-import { SpaceMono_400Regular } from '@expo-google-fonts/space-mono';
+import { useFonts } from 'expo-font';
+import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
+import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
+import { SpaceMono_400Regular } from '@expo-google-fonts/space-mono/400Regular';
 import { AppNavigator } from './src/navigation/AppNavigator';
 import { AccountProvider } from './src/store/AccountContext';
 
